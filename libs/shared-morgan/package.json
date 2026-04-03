@@ -1,0 +1,9 @@
+{
+  "name": "@car-spa/shared-morgan",
+  "version": "1.0.0",
+  "private": true,
+  "main": "src/index.js",
+  "dependencies": {
+    "morgan": "^1.10.0"
+  }
+}

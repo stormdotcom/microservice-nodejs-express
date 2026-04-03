@@ -1,0 +1,15 @@
+{
+  "name": "@car-spa/user-service",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev"
+  },
+  "dependencies": {
+    "@car-spa/shared-errors": "*",
+    "@car-spa/shared-logger": "*",
+    "@car-spa/shared-morgan": "*",
+    "@car-spa/shared-validators": "*"
+  }
+}

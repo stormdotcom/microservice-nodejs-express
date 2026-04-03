@@ -1,0 +1,12 @@
+{
+  "name": "@car-spa/order-service",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@car-spa/shared-errors": "*",
+    "@car-spa/shared-http": "*",
+    "@car-spa/shared-logger": "*",
+    "@car-spa/shared-morgan": "*",
+    "@car-spa/shared-validators": "*"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "name": "car-spa",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "libs/*"
+  ],
+  "scripts": {
+    "prisma:clean": "node scripts/prisma-clean.cjs",
+    "prisma:generate": "npm run prisma:clean && npx prisma generate --schema=apps/user-service/prisma/schema.prisma && npx prisma generate --schema=apps/order-service/prisma/schema.prisma && npx prisma generate --schema=apps/package-service/prisma/schema.prisma && npx prisma generate --schema=apps/campaign-service/prisma/schema.prisma && npx prisma generate --schema=apps/dealer-service/prisma/schema.prisma",
+    "prisma:generate:fresh": "npm run prisma:generate",
+    "migrate:deploy:user": "npx prisma migrate deploy --schema=apps/user-service/prisma/schema.prisma",
+    "migrate:deploy:package": "npx prisma migrate deploy --schema=apps/package-service/prisma/schema.prisma",
+    "migrate:deploy:dealer": "npx prisma migrate deploy --schema=apps/dealer-service/prisma/schema.prisma",
+    "migrate:deploy:campaign": "npx prisma migrate deploy --schema=apps/campaign-service/prisma/schema.prisma",
+    "migrate:deploy:order": "npx prisma migrate deploy --schema=apps/order-service/prisma/schema.prisma",
+    "migrate:deploy:all": "npm run migrate:deploy:user && npm run migrate:deploy:package && npm run migrate:deploy:dealer && npm run migrate:deploy:campaign && npm run migrate:deploy:order",
+    "prisma:prepare": "npm run prisma:generate && npm run migrate:deploy:all",
+    "nx": "nx",
+    "serve:gateway": "nx run api-gateway:serve",
+    "serve:user": "nx run user-service:serve",
+    "serve:order": "nx run order-service:serve",
+    "serve:package": "nx run package-service:serve",
+    "serve:campaign": "nx run campaign-service:serve",
+    "serve:dealer": "nx run dealer-service:serve",
+    "serve:all": "nx run-many -t serve -p api-gateway,user-service,order-service,package-service,campaign-service,dealer-service --parallel",
+    "dev:gateway": "cross-env NODE_ENV=development nx run api-gateway:serve",
+    "dev:user": "cross-env NODE_ENV=development nx run user-service:serve",
+    "dev:order": "cross-env NODE_ENV=development nx run order-service:serve",
+    "dev:package": "cross-env NODE_ENV=development nx run package-service:serve",
+    "dev:campaign": "cross-env NODE_ENV=development nx run campaign-service:serve",
+    "dev:dealer": "cross-env NODE_ENV=development nx run dealer-service:serve",
+    "dev:all": "cross-env NODE_ENV=development nx run-many -t serve -p user-service,package-service,dealer-service,campaign-service,order-service,api-gateway --parallel"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.8.2",
+    "argon2": "^0.41.1",
+    "axios": "^1.7.9",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-mongo-sanitize": "^2.2.0",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "http-proxy-middleware": "^3.0.3",
+    "joi": "^17.13.3",
+    "jsonwebtoken": "^9.0.2",
+    "nodemailer": "^6.9.16",
+    "winston": "^3.17.0"
+  },
+  "devDependencies": {
+    "cross-env": "^7.0.3",
+    "nx": "22.6.4",
+    "prisma": "^6.8.2"
+  }
+}

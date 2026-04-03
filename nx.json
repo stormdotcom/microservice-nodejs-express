@@ -1,0 +1,35 @@
+{
+  "$schema": "./node_modules/nx/schemas/nx-schema.json",
+  "installation": {
+    "version": "22.6.4"
+  },
+  "namedInputs": {
+    "default": [
+      "{projectRoot}/**/*",
+      "sharedGlobals"
+    ],
+    "sharedGlobals": [],
+    "production": [
+      "default"
+    ]
+  },
+  "targetDefaults": {
+    "serve": {
+      "cache": false
+    }
+  },
+  "projects": {
+    "api-gateway": "apps/api-gateway",
+    "user-service": "apps/user-service",
+    "order-service": "apps/order-service",
+    "package-service": "apps/package-service",
+    "campaign-service": "apps/campaign-service",
+    "dealer-service": "apps/dealer-service",
+    "shared-errors": "libs/shared-errors",
+    "shared-logger": "libs/shared-logger",
+    "shared-validators": "libs/shared-validators",
+    "shared-http": "libs/shared-http",
+    "shared-morgan": "libs/shared-morgan"
+  },
+  "analytics": false
+}

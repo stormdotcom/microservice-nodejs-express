@@ -1,0 +1,15 @@
+# Single PostgreSQL for all services (shared DATABASE_URL, e.g. postgresql://...@localhost:5435/carspa).
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: root
+      POSTGRES_DB: carspa
+    ports:
+      - "5435:5432"
+    volumes:
+      - pg-carspa:/var/lib/postgresql/data
+
+volumes:
+  pg-carspa:

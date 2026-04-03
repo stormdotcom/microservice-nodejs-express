@@ -1,0 +1,10 @@
+{
+  "name": "@car-spa/package-service",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@car-spa/shared-errors": "*",
+    "@car-spa/shared-logger": "*",
+    "@car-spa/shared-morgan": "*"
+  }
+}
